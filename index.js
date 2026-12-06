@@ -5,6 +5,7 @@ const cors = require('cors');
 const authRouter = require('./routes/authRoutes');
 const userRouter = require('./routes/userRoutes');
 const eventRouter = require('./routes/eventRoutes');
+const reservationRouter = require('./routes/reservationRoutes');
 
 
 // create an instance of the Express application
@@ -21,6 +22,7 @@ app.use(cookieParser());
 app.use('/auth', authRouter);
 app.use('/users', userRouter);
 app.use('/events', eventRouter);
+app.use('/reservations', reservationRouter);
 
 module.exports = {
   app,
