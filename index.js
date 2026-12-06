@@ -6,6 +6,7 @@ const authRouter = require('./routes/authRoutes');
 const userRouter = require('./routes/userRoutes');
 const eventRouter = require('./routes/eventRoutes');
 const reservationRouter = require('./routes/reservationRoutes');
+const ratingRouter = require('./routes/ratingRoutes');
 
 
 // create an instance of the Express application
@@ -23,6 +24,7 @@ app.use('/auth', authRouter);
 app.use('/users', userRouter);
 app.use('/events', eventRouter);
 app.use('/reservations', reservationRouter);
+app.use('/ratings', ratingRouter);
 
 module.exports = {
   app,
