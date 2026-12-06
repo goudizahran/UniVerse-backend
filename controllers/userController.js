@@ -243,7 +243,12 @@ const deleteUserById = async (req, res) => {
             message: "invalid user ID"
         });
     }
-
+    // admins cannot delete their own account
+    if (id === req.user.id) {
+        return res.status(400).json({
+            message: "You cannot delete your own account"
+        });
+    }
     try {
         const query = `DELETE FROM USERS WHERE ID = ?`;
         const [result] = await db.query(query, [id]);
