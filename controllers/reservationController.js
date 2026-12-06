@@ -80,7 +80,7 @@ const reserveEvent = async (req, res) => {
 // Get all logged-in student's reservations (past and future)
 const getMyReservations = async (req, res) => {
     try {
-        const         const query = `SELECT r.EVENT_ID, e.TITLE, e.DESCRIPTION, e.CATEGORY, e.LOCATION,
+        const query = `SELECT r.EVENT_ID, e.TITLE, e.DESCRIPTION, e.CATEGORY, e.LOCATION,
                 e.START_TIME, e.END_TIME, e.STATUS,
                 u.USERNAME AS ORGANISATION,
                 r.ATTENDED, r.CREATED_AT AS RESERVED_AT,
