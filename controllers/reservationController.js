@@ -80,13 +80,15 @@ const reserveEvent = async (req, res) => {
 // Get all logged-in student's reservations (past and future)
 const getMyReservations = async (req, res) => {
     try {
-        const query = `SELECT r.EVENT_ID, e.TITLE, e.DESCRIPTION, e.CATEGORY, e.LOCATION,
+        const         const query = `SELECT r.EVENT_ID, e.TITLE, e.DESCRIPTION, e.CATEGORY, e.LOCATION,
                 e.START_TIME, e.END_TIME, e.STATUS,
                 u.USERNAME AS ORGANISATION,
-                r.ATTENDED, r.CREATED_AT AS RESERVED_AT
+                r.ATTENDED, r.CREATED_AT AS RESERVED_AT,
+                rt.RATING AS MY_RATING
             FROM RESERVATIONS AS r
             INNER JOIN EVENTS AS e ON r.EVENT_ID = e.ID
             INNER JOIN USERS AS u ON e.ORGANISATION_ID = u.ID
+            LEFT JOIN RATINGS AS rt ON rt.EVENT_ID = r.EVENT_ID AND rt.STUDENT_ID = r.STUDENT_ID
             WHERE r.STUDENT_ID = ?
             ORDER BY e.START_TIME`;
 
