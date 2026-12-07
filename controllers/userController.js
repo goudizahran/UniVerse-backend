@@ -1,5 +1,5 @@
-const { db } = require('../db');
 const bcrypt = require('bcrypt');
+const User = require('../models/userModel');
 const {
     sanitizeInput,
     validateRequired,
@@ -15,8 +15,7 @@ const isValidId = (id) => Number.isSafeInteger(id) && id > 0;
 // retrieve all users 
 const retrieveAllUsers = async (req, res) => {
     try {
-        const query = `SELECT ID, USERNAME, EMAIL, ROLE, CREATED_AT FROM USERS`;
-        const [users] = await db.query(query);
+        const users = await User.findAll();
 
         return res.status(200).json({
             status: "success",
@@ -77,16 +76,12 @@ const createUser = async (req, res) => {
         // hash password
         const hashedPassword = await bcrypt.hash(password, 12);
 
-        const query = `INSERT INTO USERS (USERNAME, EMAIL, PASSWORD, ROLE)
-            VALUES (?, ?, ?, ?)`;
-        const [result] = await db.query(query, [cleanUsername, cleanEmail, hashedPassword, role]);
-
-        const createdUserQuery = `SELECT ID, USERNAME, EMAIL, ROLE, CREATED_AT FROM USERS WHERE ID = ?`;
-        const [newUser] = await db.query(createdUserQuery, [result.insertId]);
+        const newUserId = await User.create(cleanUsername, cleanEmail, hashedPassword, role);
+        const newUser = await User.findById(newUserId);
 
         return res.status(201).json({
             message: "user created successfully :)",
-            data: newUser[0]
+            data: newUser
         });
     } catch (error) {
         if (error.code === 'ER_DUP_ENTRY') {
@@ -112,10 +107,9 @@ const retrieveUserById = async (req, res) => {
     }
 
     try {
-        const query = `SELECT ID, USERNAME, EMAIL, ROLE, CREATED_AT FROM USERS WHERE ID = ?`;
-        const [users] = await db.query(query, [id]);
+        const user = await User.findById(id);
 
-        if (users.length === 0) {
+        if (!user) {
             return res.status(404).json({
                 message: "user not found :("
             });
@@ -123,7 +117,7 @@ const retrieveUserById = async (req, res) => {
 
         return res.status(200).json({
             status: "success",
-            data: users[0]
+            data: user
         });
     } catch (error) {
         return res.status(500).json({
@@ -150,17 +144,17 @@ const updateUserById = async (req, res) => {
     }
 
     try {
-        const [users] = await db.query(`SELECT * FROM USERS WHERE ID = ?`, [id]);
+        const user = await User.findById(id);
 
-        if (users.length === 0) {
+        if (!user) {
             return res.status(404).json({
                 message: "user not found :("
             });
         }
 
         // keep the old value for anything not provided
-        const updatedUsername = username ? username.trim() : users[0].USERNAME;
-        const updatedEmail = email ? sanitizeInput(email) : users[0].EMAIL;
+        const updatedUsername = username ? username.trim() : user.USERNAME;
+        const updatedEmail = email ? sanitizeInput(email) : user.EMAIL;
 
         const emailError = validateEmail(updatedEmail);
         if (emailError) {
@@ -169,17 +163,12 @@ const updateUserById = async (req, res) => {
             });
         }
 
-        const query = `UPDATE USERS SET USERNAME = ?, EMAIL = ? WHERE ID = ?`;
-        await db.query(query, [updatedUsername, updatedEmail, id]);
-
-        const [updatedUser] = await db.query(
-            `SELECT ID, USERNAME, EMAIL, ROLE, CREATED_AT FROM USERS WHERE ID = ?`,
-            [id]
-        );
+        await User.update(id, updatedUsername, updatedEmail);
+        const updatedUser = await User.findById(id);
 
         return res.status(200).json({
             message: "user updated successfully :)",
-            data: updatedUser[0]
+            data: updatedUser
         });
     } catch (error) {
         if (error.code === 'ER_DUP_ENTRY') {
@@ -215,10 +204,9 @@ const resetUserPassword = async (req, res) => {
     try {
         const hashedPassword = await bcrypt.hash(password, 12);
 
-        const query = `UPDATE USERS SET PASSWORD = ? WHERE ID = ?`;
-        const [result] = await db.query(query, [hashedPassword, id]);
+        const rowsChanged = await User.updatePassword(id, hashedPassword);
 
-        if (result.affectedRows === 0) {
+        if (rowsChanged === 0) {
             return res.status(404).json({
                 message: "user not found :("
             });
@@ -250,10 +238,9 @@ const deleteUserById = async (req, res) => {
         });
     }
     try {
-        const query = `DELETE FROM USERS WHERE ID = ?`;
-        const [result] = await db.query(query, [id]);
+        const rowsDeleted = await User.deleteById(id);
 
-        if (result.affectedRows === 0) {
+        if (rowsDeleted === 0) {
             return res.status(404).json({
                 message: "user not found"
             });

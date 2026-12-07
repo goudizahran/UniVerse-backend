@@ -1,5 +1,5 @@
 const bcrypt = require('bcrypt');
-const { db } = require('../db');
+const User = require('../models/userModel');
 const { sanitizeInput } = require('../utils/validators');
 const signToken = require('../utils/signToken');
 
@@ -14,19 +14,15 @@ const loginUser = async (req, res) => {
         });
     }
 
-    // parameterized query prevents SQL injection
-    const query = `SELECT * FROM USERS WHERE EMAIL = ?`;
-
     try {
-        const [users] = await db.query(query, [cleanEmail]);
+        // parameterized query prevents SQL injection
+        const user = await User.findByEmail(cleanEmail);
 
-        if (users.length === 0) {
+        if (!user) {
             return res.status(401).json({
                 message: 'invalid email or password.'
             });
         }
-
-        const user = users[0];
 
         // compare entered password with stored hash
         const isMatch = await bcrypt.compare(password, user.PASSWORD);

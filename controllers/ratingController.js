@@ -1,4 +1,6 @@
-const { db } = require('../db');
+const Event = require('../models/eventModel');
+const Reservation = require('../models/reservationModel');
+const Rating = require('../models/ratingModel');
 
 // checks ID is a positive whole number
 const isValidId = (id) => Number.isSafeInteger(id) && id > 0;
@@ -28,29 +30,22 @@ const rateEvent = async (req, res) => {
     }
 
     try {
-        const query = `SELECT r.ATTENDED, e.END_TIME
-            FROM RESERVATIONS AS r
-            INNER JOIN EVENTS AS e ON r.EVENT_ID = e.ID
-            WHERE r.STUDENT_ID = ? AND r.EVENT_ID = ?`;
-        const [reservations] = await db.query(query, [studentId, eventId]);
+        const reservation = await Reservation.findOne(studentId, eventId);
 
         // No reservation, not marked yet (NULL) or marked absent (0)
-        if (reservations.length === 0 || !reservations[0].ATTENDED) {
+        if (!reservation || !reservation.ATTENDED) {
             return res.status(403).json({
                 message: "only students who attended can rate this event"
             });
         }
 
-        if (new Date(reservations[0].END_TIME) > new Date()) {
+        if (new Date(reservation.END_TIME) > new Date()) {
             return res.status(400).json({
                 message: "you can only rate an event after it has ended"
             });
         }
 
-        await db.query(
-            `INSERT INTO RATINGS (STUDENT_ID, EVENT_ID, RATING) VALUES (?, ?, ?)`,
-            [studentId, eventId, rating]
-        );
+        await Rating.create(studentId, eventId, rating);
 
         return res.status(201).json({
             message: "thank you for rating this event!"
@@ -81,24 +76,21 @@ const getEventRatings = async (req, res) => {
     }
 
     try {
-        const [events] = await db.query(`SELECT * FROM EVENTS WHERE ID = ?`, [eventId]);
+        const event = await Event.findById(eventId);
 
-        if (events.length === 0) {
+        if (!event) {
             return res.status(404).json({
                 message: "event not found :("
             });
         }
 
-        if (!canManageEvent(req.user, events[0])) {
+        if (!canManageEvent(req.user, event)) {
             return res.status(403).json({
                 message: "you do not have permission to view these ratings"
             });
         }
 
-        const [ratings] = await db.query(
-            `SELECT RATING, CREATED_AT FROM RATINGS WHERE EVENT_ID = ? ORDER BY CREATED_AT DESC`,
-            [eventId]
-        );
+        const ratings = await Rating.findByEvent(eventId);
 
         // no ratings yet
         if (ratings.length === 0) {
@@ -125,7 +117,7 @@ const getEventRatings = async (req, res) => {
         });
     } catch (error) {
         return res.status(500).json({
-            message: "database error :)"
+            message: "database error :("
         });
     }
 };

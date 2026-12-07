@@ -1,4 +1,5 @@
-const { db } = require('../db');
+const Event = require('../models/eventModel');
+const Reservation = require('../models/reservationModel');
 const { validateRequired } = require('../utils/validators');
 
 const allowedCategories = ['Workshop', 'Sports', 'Social', 'Academic', 'Cultural', 'Other'];
@@ -34,10 +35,17 @@ const validateEventFields = (fields) => {
     return null;
 };
 
-// gets one event by ID, or null if it doesn't exist
-const findEvent = async (id) => {
-    const [events] = await db.query(`SELECT * FROM EVENTS WHERE ID = ?`, [id]);
-    return events.length === 0 ? null : events[0];
+// cleans event fields before saving (used by create and edit)
+const cleanEventFields = (fields) => {
+    return {
+        title: fields.title.trim(),
+        description: fields.description.trim(),
+        category: fields.category,
+        location: fields.location.trim(),
+        startTime: new Date(fields.startTime),
+        endTime: new Date(fields.endTime),
+        capacity: Number(fields.capacity)
+    };
 };
 
 // admins can manage any event, organisations can only manage their own events
@@ -61,25 +69,9 @@ const createEvent = async (req, res) => {
         });
     }
 
-    const { title, description, category, location, startTime, endTime, capacity } = req.body;
-
     try {
-        const query = `INSERT INTO EVENTS
-            (ORGANISATION_ID, TITLE, DESCRIPTION, CATEGORY, LOCATION, START_TIME, END_TIME, CAPACITY)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)`;
-
-        const [result] = await db.query(query, [
-            req.user.id,
-            title.trim(),
-            description.trim(),
-            category,
-            location.trim(),
-            new Date(startTime),
-            new Date(endTime),
-            Number(capacity)
-        ]);
-
-        const newEvent = await findEvent(result.insertId);
+        const newEventId = await Event.create(req.user.id, cleanEventFields(req.body));
+        const newEvent = await Event.findById(newEventId);
 
         return res.status(201).json({
             message: "event created and waiting for admin approval :)",
@@ -95,14 +87,7 @@ const createEvent = async (req, res) => {
 // get logged in organisation's own events, with reservation counts
 const getMyEvents = async (req, res) => {
     try {
-        const query = `SELECT e.*, COUNT(r.ID) AS RESERVATIONS
-            FROM EVENTS AS e
-            LEFT JOIN RESERVATIONS AS r ON r.EVENT_ID = e.ID
-            WHERE e.ORGANISATION_ID = ?
-            GROUP BY e.ID
-            ORDER BY e.START_TIME`;
-
-        const [events] = await db.query(query, [req.user.id]);
+        const events = await Event.findByOrganisation(req.user.id);
 
         return res.status(200).json({
             status: "success!",
@@ -127,7 +112,7 @@ const updateEvent = async (req, res) => {
     }
 
     try {
-        const event = await findEvent(id);
+        const event = await Event.findById(id);
 
         if (!event) {
             return res.status(404).json({
@@ -160,37 +145,17 @@ const updateEvent = async (req, res) => {
             });
         }
 
-        const { title, description, category, location, startTime, endTime, capacity } = req.body;
-
         // new capacity cannot be lower than the reservations already made
-        const [counts] = await db.query(
-            `SELECT COUNT(*) AS TOTAL FROM RESERVATIONS WHERE EVENT_ID = ?`,
-            [id]
-        );
+        const reservationCount = await Reservation.countByEvent(id);
 
-        if (Number(capacity) < counts[0].TOTAL) {
+        if (Number(req.body.capacity) < reservationCount) {
             return res.status(400).json({
-                message: `capacity cannot be lower than the ${counts[0].TOTAL} reservations already made`
+                message: `capacity cannot be lower than the ${reservationCount} reservations already made`
             });
         }
 
-        const query = `UPDATE EVENTS
-            SET TITLE = ?, DESCRIPTION = ?, CATEGORY = ?, LOCATION = ?,
-                START_TIME = ?, END_TIME = ?, CAPACITY = ?, STATUS = 'pending'
-            WHERE ID = ?`;
-
-        await db.query(query, [
-            title.trim(),
-            description.trim(),
-            category,
-            location.trim(),
-            new Date(startTime),
-            new Date(endTime),
-            Number(capacity),
-            id
-        ]);
-
-        const updatedEvent = await findEvent(id);
+        await Event.update(id, cleanEventFields(req.body));
+        const updatedEvent = await Event.findById(id);
 
         return res.status(200).json({
             message: "Event updated and waiting for admin approval",
@@ -214,7 +179,7 @@ const getEventReservations = async (req, res) => {
     }
 
     try {
-        const event = await findEvent(id);
+        const event = await Event.findById(id);
 
         if (!event) {
             return res.status(404).json({
@@ -228,13 +193,7 @@ const getEventReservations = async (req, res) => {
             });
         }
 
-        const query = `SELECT r.STUDENT_ID, u.USERNAME, u.EMAIL, r.ATTENDED, r.CREATED_AT
-            FROM RESERVATIONS AS r
-            INNER JOIN USERS AS u ON r.STUDENT_ID = u.ID
-            WHERE r.EVENT_ID = ?
-            ORDER BY u.USERNAME`;
-
-        const [reservations] = await db.query(query, [id]);
+        const reservations = await Reservation.findStudentsByEvent(id);
 
         return res.status(200).json({
             status: "success",
@@ -266,7 +225,7 @@ const markAttendance = async (req, res) => {
     }
 
     try {
-        const event = await findEvent(id);
+        const event = await Event.findById(id);
 
         if (!event) {
             return res.status(404).json({
@@ -292,11 +251,9 @@ const markAttendance = async (req, res) => {
             });
         }
 
-        const query = `UPDATE RESERVATIONS SET ATTENDED = ?
-            WHERE EVENT_ID = ? AND STUDENT_ID = ?`;
-        const [result] = await db.query(query, [attended, id, Number(studentId)]);
+        const rowsChanged = await Reservation.setAttendance(id, Number(studentId), attended);
 
-        if (result.affectedRows === 0) {
+        if (rowsChanged === 0) {
             return res.status(404).json({
                 message: "this student does not have a reservation for this event"
             });
@@ -326,7 +283,7 @@ const cancelEvent = async (req, res) => {
     }
 
     try {
-        const event = await findEvent(id);
+        const event = await Event.findById(id);
 
         if (!event) {
             return res.status(404).json({
@@ -352,8 +309,8 @@ const cancelEvent = async (req, res) => {
             });
         }
 
-        await db.query(`UPDATE EVENTS SET STATUS = 'cancelled' WHERE ID = ?`, [id]);
-        await db.query(`DELETE FROM RESERVATIONS WHERE EVENT_ID = ?`, [id]);
+        await Event.setStatus(id, 'cancelled');
+        await Reservation.deleteByEvent(id);
 
         return res.status(200).json({
             message: "event cancelled successfully"
@@ -377,7 +334,7 @@ const deleteEvent = async (req, res) => {
     }
 
     try {
-        const event = await findEvent(id);
+        const event = await Event.findById(id);
 
         if (!event) {
             return res.status(404).json({
@@ -397,7 +354,7 @@ const deleteEvent = async (req, res) => {
             });
         }
 
-        await db.query(`DELETE FROM EVENTS WHERE ID = ?`, [id]);
+        await Event.deleteById(id);
 
         return res.status(200).json({
             message: "event deleted successfully"
@@ -415,14 +372,7 @@ const deleteEvent = async (req, res) => {
 // get all events, with organisation name and reservation count
 const getAllEvents = async (req, res) => {
     try {
-        const query = `SELECT e.*, u.USERNAME AS ORGANISATION, COUNT(r.ID) AS RESERVATIONS
-            FROM EVENTS AS e
-            INNER JOIN USERS AS u ON e.ORGANISATION_ID = u.ID
-            LEFT JOIN RESERVATIONS AS r ON r.EVENT_ID = e.ID
-            GROUP BY e.ID, u.USERNAME
-            ORDER BY e.START_TIME`;
-
-        const [events] = await db.query(query);
+        const events = await Event.findAll();
 
         return res.status(200).json({
             status: "success",
@@ -447,7 +397,7 @@ const approveEvent = async (req, res) => {
     }
 
     try {
-        const event = await findEvent(id);
+        const event = await Event.findById(id);
 
         if (!event) {
             return res.status(404).json({
@@ -461,7 +411,7 @@ const approveEvent = async (req, res) => {
             });
         }
 
-        await db.query(`UPDATE EVENTS SET STATUS = 'approved' WHERE ID = ?`, [id]);
+        await Event.setStatus(id, 'approved');
 
         return res.status(200).json({
             message: "event approved successfully!"
@@ -479,18 +429,7 @@ const approveEvent = async (req, res) => {
 // get approved events that haven't started yet, with places left
 const getAvailableEvents = async (req, res) => {
     try {
-        const query = `SELECT e.ID, e.TITLE, e.DESCRIPTION, e.CATEGORY, e.LOCATION,
-                e.START_TIME, e.END_TIME, e.CAPACITY,
-                u.USERNAME AS ORGANISATION,
-                e.CAPACITY - COUNT(r.ID) AS PLACES_LEFT
-            FROM EVENTS AS e
-            INNER JOIN USERS AS u ON e.ORGANISATION_ID = u.ID
-            LEFT JOIN RESERVATIONS AS r ON r.EVENT_ID = e.ID
-            WHERE e.STATUS = 'approved' AND e.START_TIME > NOW()
-            GROUP BY e.ID, u.USERNAME
-            ORDER BY e.START_TIME`;
-
-        const [events] = await db.query(query);
+        const events = await Event.findAvailable();
 
         return res.status(200).json({
             status: "success",
@@ -515,26 +454,16 @@ const getEventById = async (req, res) => {
     }
 
     try {
-        const query = `SELECT e.ID, e.TITLE, e.DESCRIPTION, e.CATEGORY, e.LOCATION,
-                e.START_TIME, e.END_TIME, e.CAPACITY,
-                u.USERNAME AS ORGANISATION,
-                e.CAPACITY - COUNT(r.ID) AS PLACES_LEFT
-            FROM EVENTS AS e
-            INNER JOIN USERS AS u ON e.ORGANISATION_ID = u.ID
-            LEFT JOIN RESERVATIONS AS r ON r.EVENT_ID = e.ID
-            WHERE e.ID = ? AND e.STATUS = 'approved'
-            GROUP BY e.ID, u.USERNAME`;
+        const event = await Event.findApprovedById(id);
 
-        const [events] = await db.query(query, [id]);
-
-        if (events.length === 0) {
+        if (!event) {
             return res.status(404).json({
                 message: "event not found :("
             });
         }
 
         return res.status(200).json({
-            data: events[0]
+            data: event
         });
     } catch (error) {
         return res.status(500).json({
