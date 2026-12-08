@@ -39,7 +39,7 @@ const loginUser = async (req, res) => {
         // set token in cookie
         res.cookie('jwt', token, {
             httpOnly: true,
-            secure: false, // set to true once HTTPS is added
+            secure: process.env.NODE_ENV === 'production', // true on Railway (HTTPS), false locally (HTTP)
             sameSite: 'lax',
             maxAge: 60 * 60 * 1000 // 1 hour
         });
@@ -64,7 +64,7 @@ const loginUser = async (req, res) => {
 const logoutUser = (req, res) => {
     res.clearCookie('jwt', {
         httpOnly: true,
-        secure: false, // set to true once HTTPS is added
+        secure: process.env.NODE_ENV === 'production', // true on Railway (HTTPS), false locally (HTTP)
         sameSite: 'lax'
     });
 

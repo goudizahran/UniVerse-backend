@@ -4,13 +4,12 @@ const {
     sanitizeInput,
     validateRequired,
     validateEmail,
-    validatePassword
+    validatePassword,
+    isValidId
 } = require('../utils/validators');
 
 const allowedRoles = ['admin', 'student', 'organisation'];
 
-// checks an ID from the URL is a positive whole number
-const isValidId = (id) => Number.isSafeInteger(id) && id > 0;
 
 // retrieve all users 
 const retrieveAllUsers = async (req, res) => {

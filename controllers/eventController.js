@@ -1,11 +1,9 @@
 const Event = require('../models/eventModel');
 const Reservation = require('../models/reservationModel');
-const { validateRequired } = require('../utils/validators');
+const { validateRequired, isValidId } = require('../utils/validators');
 
 const allowedCategories = ['Workshop', 'Sports', 'Social', 'Academic', 'Cultural', 'Other'];
 
-// checks ID from URL is a positive whole number
-const isValidId = (id) => Number.isSafeInteger(id) && id > 0;
 
 // checks all event fields (used by create and edit)
 // returns an error message, or null if everything is valid
@@ -48,11 +46,6 @@ const cleanEventFields = (fields) => {
     };
 };
 
-// admins can manage any event, organisations can only manage their own events
-const canManageEvent = (user, event) => {
-    if (user.role === 'admin') return true;
-    return user.role === 'organisation' && event.ORGANISATION_ID === user.id;
-};
 
 // checks the event has already started
 const hasStarted = (event) => new Date(event.START_TIME) <= new Date();
@@ -443,8 +436,8 @@ const getAvailableEvents = async (req, res) => {
     }
 };
 
-// get one approved event's details
-const getEventById = async (req, res) => {
+    // get one approved event's details
+    const getEventById = async (req, res) => {
     const id = Number(req.params.id);
 
     if (!isValidId(id)) {
@@ -454,6 +447,44 @@ const getEventById = async (req, res) => {
     }
 
     try {
+        const event = await Event.findApprovedById(id);
+
+        if (!event) {
+            return res.status(404).json({
+                message: "event not found :("
+            });
+        }
+
+     // remember the last viewed event
+     res.cookie('lastViewedEvent', String(id), {
+         httpOnly: true,
+         secure: process.env.NODE_ENV === 'production', // true on Railway (HTTPS), false locally (HTTP)
+         sameSite: 'lax',
+         maxAge: 24 * 60 * 60 * 1000 // 24 hours
+     });
+
+        return res.status(200).json({
+            data: event
+        });
+    } catch (error) {
+        return res.status(500).json({
+            message: "database error :("
+        });
+    }
+};
+
+// get the student's last viewed event (from the lastViewedEvent cookie)
+const getLastViewedEvent = async (req, res) => {
+    const id = Number(req.cookies.lastViewedEvent);
+
+    if (!isValidId(id)) {
+        return res.status(400).json({
+            message: "no valid last viewed event"
+        });
+    }
+
+    try {
+        // only returns the event if it still exists and is approved
         const event = await Event.findApprovedById(id);
 
         if (!event) {
@@ -472,6 +503,19 @@ const getEventById = async (req, res) => {
     }
 };
 
+// clear the lastViewedEvent cookie (jwt cookie is not touched)
+const clearLastViewedEvent = (req, res) => {
+    res.clearCookie('lastViewedEvent', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production', // true on Railway (HTTPS), false locally (HTTP)
+        sameSite: 'lax'
+    });
+
+    return res.status(200).json({
+        message: "last viewed event cleared"
+    });
+};
+
 module.exports = {
     createEvent,
     getMyEvents,
@@ -483,5 +527,7 @@ module.exports = {
     getAllEvents,
     approveEvent,
     getAvailableEvents,
-    getEventById
+    getEventById,
+    getLastViewedEvent,
+    clearLastViewedEvent
 };

@@ -12,6 +12,12 @@ const ratingRouter = require('./routes/ratingRoutes');
 // create an instance of the Express application
 const app = express();
 
+// on Railway, requests come through a proxy
+// this lets the rate limiter see each visitor's real IP address
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
+
 // use middleware to parse JSON data from request bodies
 app.use(express.json());
 app.use(cors({

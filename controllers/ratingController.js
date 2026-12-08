@@ -1,15 +1,9 @@
 const Event = require('../models/eventModel');
 const Reservation = require('../models/reservationModel');
 const Rating = require('../models/ratingModel');
+const { isValidId } = require('../utils/validators');
+const { canManageEvent } = require('../utils/permissions');
 
-// checks ID is a positive whole number
-const isValidId = (id) => Number.isSafeInteger(id) && id > 0;
-
-// admins can view any event's ratings, organisations only their own
-const canManageEvent = (user, event) => {
-    if (user.role === 'admin') return true;
-    return user.role === 'organisation' && event.ORGANISATION_ID === user.id;
-};
 
 // student rates event they attended (once, only after it has ended)
 const rateEvent = async (req, res) => {

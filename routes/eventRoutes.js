@@ -10,9 +10,10 @@ const {
     getAllEvents,
     approveEvent,
     getAvailableEvents,
-    getEventById
+    getEventById,
+    getLastViewedEvent,
+    clearLastViewedEvent
 } = require('../controllers/eventController');
-
 const {
     verifyToken,
     verifyAdmin,
@@ -25,6 +26,9 @@ const eventRouter = express.Router();
 // fixed paths go BEFORE '/:id', otherwise '/:id' would catch them
 eventRouter.get('/mine', verifyOrganisation, getMyEvents);   // organisation's own events
 eventRouter.get('/all', verifyAdmin, getAllEvents);          // admin: every event
+
+eventRouter.get('/last-viewed', verifyStudent, getLastViewedEvent);      // student: last viewed event
+eventRouter.delete('/last-viewed', verifyStudent, clearLastViewedEvent); // student: clear last viewed event
 
 // student
 eventRouter.get('/', verifyStudent, getAvailableEvents);     // approved upcoming events

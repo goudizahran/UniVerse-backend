@@ -1,8 +1,6 @@
 const Event = require('../models/eventModel');
 const Reservation = require('../models/reservationModel');
-
-// checks ID is a positive whole number
-const isValidId = (id) => Number.isSafeInteger(id) && id > 0;
+const { isValidId } = require('../utils/validators');
 
 // reserve a place at an event
 const reserveEvent = async (req, res) => {

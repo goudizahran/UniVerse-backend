@@ -39,11 +39,15 @@ const validatePassword = (password) => {
     return null;
 };
 
+// checks an ID is a positive whole number
+const isValidId = (id) => Number.isSafeInteger(id) && id > 0;
+
 module.exports = {
     sanitizeInput,
     isValidEmail,
     isStrongPassword,
     validateRequired,
     validateEmail,
-    validatePassword
+    validatePassword,
+    isValidId
 };
