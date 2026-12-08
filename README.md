@@ -6,7 +6,7 @@ The admin is responsible for creating and managing all user accounts. They can a
 
 The backend was built using Node.js, Express and MySQL. It follows the MVC structure, where routes handle incoming requests, middleware checks authentication and permissions, controllers handle the main operations, and models communicate with the database. All data is exchanged in JSON format. Authentication is handled using JWTs stored in HttpOnly cookies, and access to different features depends on the user's role: admin, student or organisation.
 
-The frontend repository is available here: !!!!<frontend repo link>!!!!, and the live API is available here: !!!!<Railway backend link>!!!!.
+The frontend repository is available here: !!!!<frontend repo link>!!!!, and the live API is available here:<universe-backend-production-00ea5171.up.railway.app>.
 
 ## Third Party Plugins
 
