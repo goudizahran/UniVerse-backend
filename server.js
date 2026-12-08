@@ -58,9 +58,8 @@ async function startServer() {
     console.log('Ratings table created or already exists.');
 
     await createFirstAdmin();
-
-    app.listen(process.env.PORT, process.env.HOSTNAME, () => {
-      console.log(`server is running at http://${process.env.HOSTNAME}:${process.env.PORT} :)`);
+        app.listen(process.env.PORT, () => {
+      console.log(`server is running on port ${process.env.PORT} :)`);
     });
   } catch (error) {
     console.error('error initializing the database :(', error);
