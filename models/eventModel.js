@@ -1,4 +1,25 @@
 const { db } = require('../db');
+const Reservation = require('./reservationModel');
+
+// counts how many reservations in the list belong to one event
+const countReservations = (eventId, reservations) => {
+    let count = 0;
+    for (const r of reservations) {
+        if (r.EVENT_ID === eventId) {
+            count++;
+        }
+    }
+    return count;
+};
+
+// adds the number of reservations to each event in the list
+const addReservationCounts = async (events) => {
+    const reservations = await Reservation.findAllEventIds();
+    for (const event of events) {
+        event.RESERVATIONS = countReservations(event.ID, reservations);
+    }
+    return events;
+};
 
 // get event by ID, or null if it doesn't exist
 const findById = async (id) => {
@@ -8,13 +29,11 @@ const findById = async (id) => {
 
 // get one event with how many places are taken, or null
 const findWithReservedCount = async (id) => {
-    const query = `SELECT e.*, COUNT(r.ID) AS RESERVED
-        FROM EVENTS AS e
-        LEFT JOIN RESERVATIONS AS r ON r.EVENT_ID = e.ID
-        WHERE e.ID = ?
-        GROUP BY e.ID`;
-    const [events] = await db.query(query, [id]);
-    return events.length === 0 ? null : events[0];
+    const event = await findById(id);
+    if (!event) return null;
+
+    event.RESERVED = await Reservation.countByEvent(id);
+    return event;
 };
 
 // create an event (starts as pending) and return the new ID
@@ -69,41 +88,38 @@ const deleteById = async (id) => {
 
 // get an organisation's own events, with reservation counts
 const findByOrganisation = async (organisationId) => {
-    const query = `SELECT e.*, COUNT(r.ID) AS RESERVATIONS
-        FROM EVENTS AS e
-        LEFT JOIN RESERVATIONS AS r ON r.EVENT_ID = e.ID
-        WHERE e.ORGANISATION_ID = ?
-        GROUP BY e.ID
-        ORDER BY e.START_TIME`;
-    const [events] = await db.query(query, [organisationId]);
-    return events;
+    const [events] = await db.query(
+        `SELECT * FROM EVENTS WHERE ORGANISATION_ID = ? ORDER BY START_TIME`,
+        [organisationId]
+    );
+    return addReservationCounts(events);
 };
 
 // get all events, with organisation name and reservation count (admin)
 const findAll = async () => {
-    const query = `SELECT e.*, u.USERNAME AS ORGANISATION, COUNT(r.ID) AS RESERVATIONS
+    const query = `SELECT e.*, u.USERNAME AS ORGANISATION
         FROM EVENTS AS e
         INNER JOIN USERS AS u ON e.ORGANISATION_ID = u.ID
-        LEFT JOIN RESERVATIONS AS r ON r.EVENT_ID = e.ID
-        GROUP BY e.ID, u.USERNAME
         ORDER BY e.START_TIME`;
     const [events] = await db.query(query);
-    return events;
+    return addReservationCounts(events);
 };
 
 // get approved events that haven't started yet, with places left (students)
 const findAvailable = async () => {
     const query = `SELECT e.ID, e.TITLE, e.DESCRIPTION, e.CATEGORY, e.LOCATION,
             e.START_TIME, e.END_TIME, e.CAPACITY,
-            u.USERNAME AS ORGANISATION,
-            e.CAPACITY - COUNT(r.ID) AS PLACES_LEFT
+            u.USERNAME AS ORGANISATION
         FROM EVENTS AS e
         INNER JOIN USERS AS u ON e.ORGANISATION_ID = u.ID
-        LEFT JOIN RESERVATIONS AS r ON r.EVENT_ID = e.ID
         WHERE e.STATUS = 'approved' AND e.START_TIME > NOW()
-        GROUP BY e.ID, u.USERNAME
         ORDER BY e.START_TIME`;
     const [events] = await db.query(query);
+
+    await addReservationCounts(events);
+    for (const event of events) {
+        event.PLACES_LEFT = event.CAPACITY - event.RESERVATIONS;
+    }
     return events;
 };
 
@@ -111,15 +127,17 @@ const findAvailable = async () => {
 const findApprovedById = async (id) => {
     const query = `SELECT e.ID, e.TITLE, e.DESCRIPTION, e.CATEGORY, e.LOCATION,
             e.START_TIME, e.END_TIME, e.CAPACITY,
-            u.USERNAME AS ORGANISATION,
-            e.CAPACITY - COUNT(r.ID) AS PLACES_LEFT
+            u.USERNAME AS ORGANISATION
         FROM EVENTS AS e
         INNER JOIN USERS AS u ON e.ORGANISATION_ID = u.ID
-        LEFT JOIN RESERVATIONS AS r ON r.EVENT_ID = e.ID
-        WHERE e.ID = ? AND e.STATUS = 'approved'
-        GROUP BY e.ID, u.USERNAME`;
+        WHERE e.ID = ? AND e.STATUS = 'approved'`;
     const [events] = await db.query(query, [id]);
-    return events.length === 0 ? null : events[0];
+    if (events.length === 0) return null;
+
+    const event = events[0];
+    const reserved = await Reservation.countByEvent(id);
+    event.PLACES_LEFT = event.CAPACITY - reserved;
+    return event;
 };
 
 module.exports = {

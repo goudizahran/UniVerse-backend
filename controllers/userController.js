@@ -5,7 +5,7 @@ const {
     validateRequired,
     validateEmail,
     validatePassword,
-    isValidId
+    checkId
 } = require('../utils/validators');
 
 const allowedRoles = ['admin', 'student', 'organisation'];
@@ -99,7 +99,7 @@ const createUser = async (req, res) => {
 const retrieveUserById = async (req, res) => {
     const id = Number(req.params.id);
 
-    if (!isValidId(id)) {
+    if (!checkId(id)) {
         return res.status(400).json({
             message: "invalid user ID"
         });
@@ -130,7 +130,7 @@ const updateUserById = async (req, res) => {
     const id = Number(req.params.id);
     const { username, email } = req.body;
 
-    if (!isValidId(id)) {
+    if (!checkId(id)) {
         return res.status(400).json({
             message: "invalid user ID"
         });
@@ -187,7 +187,7 @@ const resetUserPassword = async (req, res) => {
     const id = Number(req.params.id);
     const { password } = req.body;
 
-    if (!isValidId(id)) {
+    if (!checkId(id)) {
         return res.status(400).json({
             message: "invalid user ID"
         });
@@ -225,7 +225,7 @@ const resetUserPassword = async (req, res) => {
 const deleteUserById = async (req, res) => {
     const id = Number(req.params.id);
 
-    if (!isValidId(id)) {
+    if (!checkId(id)) {
         return res.status(400).json({
             message: "invalid user ID"
         });

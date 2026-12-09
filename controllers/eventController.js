@@ -1,6 +1,6 @@
 const Event = require('../models/eventModel');
 const Reservation = require('../models/reservationModel');
-const { validateRequired, isValidId } = require('../utils/validators');
+const { validateRequired, checkId } = require('../utils/validators');
 
 const allowedCategories = ['Workshop', 'Sports', 'Social', 'Academic', 'Cultural', 'Other'];
 
@@ -98,7 +98,7 @@ const getMyEvents = async (req, res) => {
 const updateEvent = async (req, res) => {
     const id = Number(req.params.id);
 
-    if (!isValidId(id)) {
+    if (!checkId(id)) {
         return res.status(400).json({
             message: "invalid event ID"
         });
@@ -165,7 +165,7 @@ const updateEvent = async (req, res) => {
 const getEventReservations = async (req, res) => {
     const id = Number(req.params.id);
 
-    if (!isValidId(id)) {
+    if (!checkId(id)) {
         return res.status(400).json({
             message: "invalid event ID"
         });
@@ -205,7 +205,7 @@ const markAttendance = async (req, res) => {
     const id = Number(req.params.id);
     const { studentId, attended } = req.body;
 
-    if (!isValidId(id) || !isValidId(Number(studentId))) {
+    if (!checkId(id) || !checkId(Number(studentId))) {
         return res.status(400).json({
             message: "invalid event ID or student ID"
         });
@@ -269,7 +269,7 @@ const markAttendance = async (req, res) => {
 const cancelEvent = async (req, res) => {
     const id = Number(req.params.id);
 
-    if (!isValidId(id)) {
+    if (!checkId(id)) {
         return res.status(400).json({
             message: "invalid event ID"
         });
@@ -320,7 +320,7 @@ const cancelEvent = async (req, res) => {
 const deleteEvent = async (req, res) => {
     const id = Number(req.params.id);
 
-    if (!isValidId(id)) {
+    if (!checkId(id)) {
         return res.status(400).json({
             message: "invalid event ID"
         });
@@ -383,7 +383,7 @@ const getAllEvents = async (req, res) => {
 const approveEvent = async (req, res) => {
     const id = Number(req.params.id);
 
-    if (!isValidId(id)) {
+    if (!checkId(id)) {
         return res.status(400).json({
             message: "invalid event ID"
         });
@@ -440,7 +440,7 @@ const getAvailableEvents = async (req, res) => {
     const getEventById = async (req, res) => {
     const id = Number(req.params.id);
 
-    if (!isValidId(id)) {
+    if (!checkId(id)) {
         return res.status(400).json({
             message: "invalid event ID"
         });
@@ -477,7 +477,7 @@ const getAvailableEvents = async (req, res) => {
 const getLastViewedEvent = async (req, res) => {
     const id = Number(req.cookies.lastViewedEvent);
 
-    if (!isValidId(id)) {
+    if (!checkId(id)) {
         return res.status(400).json({
             message: "no valid last viewed event"
         });

@@ -1,13 +1,13 @@
 const Event = require('../models/eventModel');
 const Reservation = require('../models/reservationModel');
-const { isValidId } = require('../utils/validators');
+const { checkId } = require('../utils/validators');
 
 // reserve a place at an event
 const reserveEvent = async (req, res) => {
     const eventId = Number(req.body.eventId);
     const studentId = req.user.id;
 
-    if (!isValidId(eventId)) {
+    if (!checkId(eventId)) {
         return res.status(400).json({
             message: "invalid event ID"
         });
@@ -87,7 +87,7 @@ const cancelReservation = async (req, res) => {
     const eventId = Number(req.params.eventId);
     const studentId = req.user.id;
 
-    if (!isValidId(eventId)) {
+    if (!checkId(eventId)) {
         return res.status(400).json({
             message: "invalid event ID"
         });

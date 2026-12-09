@@ -26,13 +26,19 @@ const deleteByEvent = async (eventId) => {
     await db.query(`DELETE FROM RESERVATIONS WHERE EVENT_ID = ?`, [eventId]);
 };
 
-// count reservations for an event
+// count reservations for an event 
 const countByEvent = async (eventId) => {
-    const [counts] = await db.query(
-        `SELECT COUNT(*) AS TOTAL FROM RESERVATIONS WHERE EVENT_ID = ?`,
+    const [reservations] = await db.query(
+        `SELECT ID FROM RESERVATIONS WHERE EVENT_ID = ?`,
         [eventId]
     );
-    return counts[0].TOTAL;
+    return reservations.length;
+};
+
+// get the event ID of every reservation (used to count reservations for a list of events)
+const findAllEventIds = async () => {
+    const [reservations] = await db.query(`SELECT EVENT_ID FROM RESERVATIONS`);
+    return reservations;
 };
 
 // get the students who reserved an event (organisation)
@@ -77,6 +83,7 @@ module.exports = {
     deleteOne,
     deleteByEvent,
     countByEvent,
+    findAllEventIds,
     findStudentsByEvent,
     findByStudent,
     setAttendance

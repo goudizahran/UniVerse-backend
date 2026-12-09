@@ -1,5 +1,11 @@
 const { db } = require('../db');
 
+// get all admin accounts
+const findAdmins = async () => {
+    const [admins] = await db.query(`SELECT ID FROM USERS WHERE ROLE = 'admin'`);
+    return admins;
+};
+
 // find a user by email (includes password hash, used for login only), or null
 const findByEmail = async (email) => {
     // parameterized query prevents SQL injection
@@ -49,6 +55,7 @@ const deleteById = async (id) => {
 };
 
 module.exports = {
+    findAdmins,
     findByEmail,
     findAll,
     findById,
