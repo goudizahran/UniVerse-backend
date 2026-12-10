@@ -22,7 +22,7 @@ if (process.env.NODE_ENV === 'production') {
 // use middleware to parse JSON data from request bodies
 app.use(express.json());
 app.use(cors({
-  origin: 'http://127.0.0.1:5500',
+  origin: process.env.FRONTEND_URL, // the frontend's address, from .env
   credentials: true
 }));
 app.use(cookieParser());

@@ -40,7 +40,7 @@ const loginUser = async (req, res) => {
         res.cookie('jwt', token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production', // true on Railway (HTTPS), false locally (HTTP)
-            sameSite: 'lax',
+            sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax', // 'none' on Railway (frontend and backend are different sites), 'lax' locally
             maxAge: 60 * 60 * 1000 // 1 hour
         });
 
@@ -65,7 +65,7 @@ const logoutUser = (req, res) => {
     res.clearCookie('jwt', {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production', // true on Railway (HTTPS), false locally (HTTP)
-        sameSite: 'lax'
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax', // 'none' on Railway (frontend and backend are different sites), 'lax' locally
     });
 
     return res.status(200).json({

@@ -195,7 +195,7 @@ const getEventReservations = async (req, res) => {
         });
     } catch (error) {
         return res.status(500).json({
-            message: "Database error"
+            message: "database error :("
         });
     }
 };
@@ -459,7 +459,7 @@ const getAvailableEvents = async (req, res) => {
      res.cookie('lastViewedEvent', String(id), {
          httpOnly: true,
          secure: process.env.NODE_ENV === 'production', // true on Railway (HTTPS), false locally (HTTP)
-         sameSite: 'lax',
+         sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax', // 'none' on Railway (frontend and backend are different sites), 'lax' locally
          maxAge: 24 * 60 * 60 * 1000 // 24 hours
      });
 
@@ -508,7 +508,7 @@ const clearLastViewedEvent = (req, res) => {
     res.clearCookie('lastViewedEvent', {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production', // true on Railway (HTTPS), false locally (HTTP)
-        sameSite: 'lax'
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax', // 'none' on Railway (frontend and backend are different sites), 'lax' locally
     });
 
     return res.status(200).json({
