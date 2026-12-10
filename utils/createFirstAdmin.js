@@ -1,6 +1,6 @@
 const bcrypt = require('bcrypt');
 const User = require('../models/userModel');
-const { sanitizeInput, validatePassword } = require('./validators');
+const { sanitizeInput, validateEmail, validatePassword } = require('./validators');
 
 // creates the first admin account if no admin exists yet
 // returns an error message, or null 
@@ -18,6 +18,11 @@ const createFirstAdmin = async () => {
 
     if (!username || !email || !password) {
         return 'ADMIN_USERNAME, ADMIN_EMAIL and ADMIN_PASSWORD must be set in .env';
+    }
+
+    const emailError = validateEmail(email);
+    if (emailError) {
+        return 'admin email is not valid: ' + emailError;
     }
 
     const passwordError = validatePassword(password);

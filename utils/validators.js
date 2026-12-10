@@ -28,6 +28,8 @@ const validateRequired = (fields, requiredKeys) => {
 const validateEmail = (email) => {
     if (!email) return 'Email is required';
     if (!isValidEmail(email)) return 'Invalid email format';
+    // only university emails are allowed
+    if (!email.endsWith('@tkh.edu.eg')) return 'Email must be a university email ending in @tkh.edu.eg';
     return null;
 };
 
