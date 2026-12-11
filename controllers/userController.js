@@ -233,7 +233,7 @@ const deleteUserById = async (req, res) => {
     // admins cannot delete their own account
     if (id === req.user.id) {
         return res.status(400).json({
-            message: "You cannot delete your own account"
+            message: "you cannot delete your own account"
         });
     }
     try {

@@ -1,0 +1,3486 @@
+{
+  "info": {
+    "_postman_id": "862e7064-6a28-4731-9735-911f9155161d",
+    "name": "UniVerse API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58660589",
+    "_collection_link": "https://go.postman.co/collection/58660589-862e7064-6a28-4731-9735-911f9155161d?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "admin login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"email\": \"{{adminemail}}\",\r\n \"password\": \"{{adminpassword}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/auth/login",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "admin login",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"email\": \"{{adminemail}}\",\r\n \"password\": \"{{adminpassword}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/auth/login",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "5"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "3"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 23:07:38 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796944098"
+                },
+                {
+                  "key": "Set-Cookie",
+                  "value": "jwt={{json_web_token_1096}}; Max-Age=3600; Path=/; Expires=Fri, 11 Dec 2026 00:07:38 GMT; HttpOnly; SameSite=Lax"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "139"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"8b-+a0+XOpxa6uwppjdnz0KN/AT+8M\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"user logged in successfully :)\",\n  \"user\": {\n    \"id\": 1,\n    \"username\": \"goudiasanadmin\",\n    \"email\": \"ihopethisworks@tkh.edu.eg\",\n    \"role\": \"admin\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "organisation login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"email\": \"{{orgemail}}\",\r\n \"password\": \"{{orgpassword}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/auth/login",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "organisation login",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"email\": \"{{orgemail}}\",\r\n \"password\": \"{{orgpassword}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/auth/login",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "5"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "4"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 23:09:27 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796944228"
+                },
+                {
+                  "key": "Set-Cookie",
+                  "value": "jwt={{json_web_token_0jqt}}; Max-Age=3600; Path=/; Expires=Fri, 11 Dec 2026 00:09:28 GMT; HttpOnly; SameSite=Lax"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "130"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"82-x6UIjQy7wmAkjf0OIU6oWpnnSKo\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"user logged in successfully :)\",\n  \"user\": {\n    \"id\": 3,\n    \"username\": \"NCIMUN\",\n    \"email\": \"ncimun@tkh.edu.eg\",\n    \"role\": \"organisation\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "student login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"email\": \"{{studentemail}}\",\r\n \"password\": \"{{studentpassword}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/auth/login",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "student login",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"email\": \"{{studentemail}}\",\r\n \"password\": \"{{studentpassword}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/auth/login",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "5"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "4"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 23:18:06 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796944747"
+                },
+                {
+                  "key": "Set-Cookie",
+                  "value": "jwt={{json_web_token_0n4h}}; Max-Age=3600; Path=/; Expires=Fri, 11 Dec 2026 00:18:07 GMT; HttpOnly; SameSite=Lax"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "126"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"7e-KtGrl2A/FkdgOyaD8mY4xUkJgZg\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"user logged in successfully :)\",\n  \"user\": {\n    \"id\": 2,\n    \"username\": \"safatarek\",\n    \"email\": \"safa@tkh.edu.eg\",\n    \"role\": \"student\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "login (incorrect password)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"email\": \"safa@tkh.edu.eg\",\r\n \"password\": \"Wr0ngP@ss\" \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/auth/login",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "login (incorrect password)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"email\": \"safa@tkh.edu.eg\",\r\n \"password\": \"Wr0ngP@ss\" \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/auth/login",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "5"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "4"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 23:20:17 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796944878"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "40"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"28-zq0ef6V7q97t/4Ec9NWD8BRo3po\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"invalid email or password.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "get current user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/auth/me",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "get current user",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base}}/auth/me",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "me"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "79"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 23:21:49 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796944970"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "123"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"7b-sKmU41iKsaJB7EhCIvBjzhxNwgU\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"user\": {\n    \"ID\": 2,\n    \"USERNAME\": \"safatarek\",\n    \"EMAIL\": \"safa@tkh.edu.eg\",\n    \"ROLE\": \"student\",\n    \"CREATED_AT\": \"2026-12-02T12:30:39.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/auth/logout",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "logout",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base}}/auth/logout",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "logout"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "78"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 23:22:42 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796944970"
+                },
+                {
+                  "key": "Set-Cookie",
+                  "value": "jwt=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Lax"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "45"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2d-6ynWTrOHgbFQV+OA4fXh/lClH/I\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"user logged out successfully :)\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "get all users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/users",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "get all users",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/users",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "78"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 23:31:35 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796945536"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "403"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"193-buOZ1is2hgkSXkU2FiB1WhcjRDo\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"results\": 3,\n  \"data\": [\n    {\n      \"ID\": 1,\n      \"USERNAME\": \"goudiasanadmin\",\n      \"EMAIL\": \"ihopethisworks@tkh.edu.eg\",\n      \"ROLE\": \"admin\",\n      \"CREATED_AT\": \"2026-12-01T23:41:11.000Z\"\n    },\n    {\n      \"ID\": 2,\n      \"USERNAME\": \"safatarek\",\n      \"EMAIL\": \"safa@tkh.edu.eg\",\n      \"ROLE\": \"student\",\n      \"CREATED_AT\": \"2026-12-02T12:30:39.000Z\"\n    },\n    {\n      \"ID\": 3,\n      \"USERNAME\": \"NCIMUN\",\n      \"EMAIL\": \"ncimun@tkh.edu.eg\",\n      \"ROLE\": \"organisation\",\n      \"CREATED_AT\": \"2026-12-02T12:31:43.000Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "get one user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/users/2",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "users",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "get one user",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base}}/users/2",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "users",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "79"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 23:32:37 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796945618"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "142"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"8e-LdiLdsK2L3ehWz8mJRBZyO+BYCw\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"ID\": 2,\n    \"USERNAME\": \"safatarek\",\n    \"EMAIL\": \"safa@tkh.edu.eg\",\n    \"ROLE\": \"student\",\n    \"CREATED_AT\": \"2026-12-02T12:30:39.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "create user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"talazahran\",\r\n    \"email\": \"tala@tkh.edu.eg\", \r\n    \"password\": \"Tala@123\", \r\n    \"role\": \"student\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/users",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "create user",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"username\": \"talazahran\",\r\n    \"email\": \"tala@tkh.edu.eg\", \r\n    \"password\": \"Tala@123\", \r\n    \"role\": \"student\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/users",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "79"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 23:34:15 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796945716"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "165"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"a5-iHj7yDW1hP61QgSk4pk+4yCWOzk\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"user created successfully :)\",\n  \"data\": {\n    \"ID\": 5,\n    \"USERNAME\": \"talazahran\",\n    \"EMAIL\": \"tala@tkh.edu.eg\",\n    \"ROLE\": \"student\",\n    \"CREATED_AT\": \"2026-12-10T23:34:16.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "create user (invalid email)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"talazahran\",\r\n    \"email\": \"tala@gmail.com\", \r\n    \"password\": \"Tala@123\", \r\n    \"role\": \"student\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/users",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "create user (invalid email)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"username\": \"talazahran\",\r\n    \"email\": \"tala@gmail.com\", \r\n    \"password\": \"Tala@123\", \r\n    \"role\": \"student\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/users",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "79"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 23:36:19 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796945840"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "68"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"44-rHEAtL+ISjrZsBRp75nDYiIfvpA\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"email must be a university email ending in @tkh.edu.eg\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "edit user",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"username\": \"talahzahran\",\r\n \"email\": \"talah@tkh.edu.eg\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/users/2",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "users",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "edit user",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"username\": \"talahzahran\",\r\n \"email\": \"talah@tkh.edu.eg\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/users/2",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "users",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "79"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 23:37:57 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796945938"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "167"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"a7-1+nfVU/eAlCwxrQ2ndRcH+n/9mo\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"user updated successfully :)\",\n  \"data\": {\n    \"ID\": 2,\n    \"USERNAME\": \"talahzahran\",\n    \"EMAIL\": \"talah@tkh.edu.eg\",\n    \"ROLE\": \"student\",\n    \"CREATED_AT\": \"2026-12-02T12:30:39.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "reset password",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"password\": \"Talah@123\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/users/2/password",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "users",
+                "2",
+                "password"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "reset password",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"password\": \"Talah@123\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/users/2/password",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "users",
+                    "2",
+                    "password"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "78"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 23:38:48 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796945938"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "44"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2c-w92bFzpdTLH2EGdnp7EnxzZyQxc\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"password reset successfully :)\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "delete user",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/users/5",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "users",
+                "5"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "delete user",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base}}/users/5",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "users",
+                    "5"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "79"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 23:41:07 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796946128"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "40"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"28-f0fOxBWwtiUle9hLCO5pm71y4/E\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"user deleted successfully!\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "delete own account",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/users/1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "delete own account",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base}}/users/1",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "users",
+                    "1"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "79"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 23:43:08 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796946249"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "48"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"30-yQvHaLNNTeJ0YZOGcPDhzPKAzUE\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"you cannot delete your own account\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "student available events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/events",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "events"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "student available events",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/events",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "events"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "78"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 00:42:02 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796949756"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "378"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"17a-7zHjf4C7ouBLno3jzQ83O+LwjkI\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"results\": 1,\n  \"data\": [\n    {\n      \"ID\": 1,\n      \"TITLE\": \"AC Training\",\n      \"DESCRIPTION\": \"Beginner training for any students interested in being a part of the academic team.\",\n      \"CATEGORY\": \"Academic\",\n      \"LOCATION\": \"Building B, Room 204\",\n      \"START_TIME\": \"2026-12-20T16:00:00.000Z\",\n      \"END_TIME\": \"2026-12-20T18:00:00.000Z\",\n      \"CAPACITY\": 30,\n      \"ORGANISATION\": \"NCIMUN\",\n      \"RESERVATIONS\": 1,\n      \"PLACES_LEFT\": 29\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "student one event",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/events/1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "events",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "student one event",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base}}/events/1",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "events",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "77"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 00:42:26 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796949756"
+                },
+                {
+                  "key": "Set-Cookie",
+                  "value": "lastViewedEvent=1; Max-Age=86400; Path=/; Expires=Sat, 12 Dec 2026 00:42:26 GMT; HttpOnly; SameSite=Lax"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "328"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"148-0qIQ5jObTPLgYN5CkFICEHTR+KU\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"ID\": 1,\n    \"TITLE\": \"AC Training\",\n    \"DESCRIPTION\": \"Beginner training for any students interested in being a part of the academic team.\",\n    \"CATEGORY\": \"Academic\",\n    \"LOCATION\": \"Building B, Room 204\",\n    \"START_TIME\": \"2026-12-20T16:00:00.000Z\",\n    \"END_TIME\": \"2026-12-20T18:00:00.000Z\",\n    \"CAPACITY\": 30,\n    \"ORGANISATION\": \"NCIMUN\",\n    \"PLACES_LEFT\": 29\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "student last-viewed event",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/events/last-viewed",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "events",
+                "last-viewed"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "student last-viewed event",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base}}/events/last-viewed",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "events",
+                    "last-viewed"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "79"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 00:42:53 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796949834"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "328"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"148-0qIQ5jObTPLgYN5CkFICEHTR+KU\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"ID\": 1,\n    \"TITLE\": \"AC Training\",\n    \"DESCRIPTION\": \"Beginner training for any students interested in being a part of the academic team.\",\n    \"CATEGORY\": \"Academic\",\n    \"LOCATION\": \"Building B, Room 204\",\n    \"START_TIME\": \"2026-12-20T16:00:00.000Z\",\n    \"END_TIME\": \"2026-12-20T18:00:00.000Z\",\n    \"CAPACITY\": 30,\n    \"ORGANISATION\": \"NCIMUN\",\n    \"PLACES_LEFT\": 29\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "student clear last-viewed event",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/events/last-viewed",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "events",
+                "last-viewed"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "student clear last-viewed event",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base}}/events/last-viewed",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "events",
+                    "last-viewed"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "78"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 00:43:15 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796949834"
+                },
+                {
+                  "key": "Set-Cookie",
+                  "value": "lastViewedEvent=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Lax"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "39"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"27-fq4HKos44aG1TMW+d3xvwqGYkqU\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"last viewed event cleared\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "organisation my event",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/events/mine",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "events",
+                "mine"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "organisation my event",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/events/mine",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "events",
+                    "mine"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "78"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 00:44:26 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796949904"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "418"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1a2-Q9cC3PWguYrXyxxvyf+LQKLMAv8\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success!\",\n  \"results\": 1,\n  \"data\": [\n    {\n      \"ID\": 1,\n      \"ORGANISATION_ID\": 3,\n      \"TITLE\": \"AC Training\",\n      \"DESCRIPTION\": \"Beginner training for any students interested in being a part of the academic team.\",\n      \"CATEGORY\": \"Academic\",\n      \"LOCATION\": \"Building B, Room 204\",\n      \"START_TIME\": \"2026-12-20T16:00:00.000Z\",\n      \"END_TIME\": \"2026-12-20T18:00:00.000Z\",\n      \"CAPACITY\": 30,\n      \"STATUS\": \"approved\",\n      \"CREATED_AT\": \"2026-12-06T17:58:30.000Z\",\n      \"RESERVATIONS\": 1\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "organisation create event",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Events Training\", \"description\": \"A hands-on training session for NCIMUN event members that covers running events, scheduling, managing reservations and tracking attendance.\", \"category\": \"Workshop\", \"location\":\"Auditorium\" , \"startTime\":\"2026-12-20T14:00\", \"endTime\":\"2026-12-20T16:00\", \"capacity\":60}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/events",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "events"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "organisation create event",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"title\":\"Events Training\", \"description\": \"A hands-on training session for NCIMUN event members that covers running events, scheduling, managing reservations and tracking attendance.\", \"category\": \"Workshop\", \"location\":\"Auditorium\" , \"startTime\":\"2026-12-20T14:00\", \"endTime\":\"2026-12-20T16:00\", \"capacity\":60}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/events",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "events"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "79"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 00:51:43 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796950364"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "476"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1dc-qp2D30L/Siu/yhGFefl9oNuXhiU\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"event created and waiting for admin approval :)\",\n  \"data\": {\n    \"ID\": 2,\n    \"ORGANISATION_ID\": 3,\n    \"TITLE\": \"Events Training\",\n    \"DESCRIPTION\": \"A hands-on training session for NCIMUN event members that covers running events, scheduling, managing reservations and tracking attendance.\",\n    \"CATEGORY\": \"Workshop\",\n    \"LOCATION\": \"Auditorium\",\n    \"START_TIME\": \"2026-12-20T12:00:00.000Z\",\n    \"END_TIME\": \"2026-12-20T14:00:00.000Z\",\n    \"CAPACITY\": 60,\n    \"STATUS\": \"pending\",\n    \"CREATED_AT\": \"2026-12-11T00:51:43.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "organisation edit event",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Events Training\", \"description\": \"A hands-on training session for NCIMUN event members that covers running events, scheduling, managing reservations and tracking attendance.\", \"category\": \"Workshop\", \"location\":\"Auditorium\" , \"startTime\":\"2026-12-20T14:00\", \"endTime\":\"2026-12-20T16:00\", \"capacity\":50}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/events/4",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "events",
+                "4"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "organisation edit event",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"title\":\"Events Training\", \"description\": \"A hands-on training session for NCIMUN event members that covers running events, scheduling, managing reservations and tracking attendance.\", \"category\": \"Workshop\", \"location\":\"Auditorium\" , \"startTime\":\"2026-12-20T14:00\", \"endTime\":\"2026-12-20T16:00\", \"capacity\":50}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/events/2",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "events",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "79"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 00:54:15 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796950516"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "473"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1d9-2moHmTFsD1ZZ/gMRVcBScGgeOBE\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Event updated and waiting for admin approval\",\n  \"data\": {\n    \"ID\": 2,\n    \"ORGANISATION_ID\": 3,\n    \"TITLE\": \"Events Training\",\n    \"DESCRIPTION\": \"A hands-on training session for NCIMUN event members that covers running events, scheduling, managing reservations and tracking attendance.\",\n    \"CATEGORY\": \"Workshop\",\n    \"LOCATION\": \"Auditorium\",\n    \"START_TIME\": \"2026-12-20T12:00:00.000Z\",\n    \"END_TIME\": \"2026-12-20T14:00:00.000Z\",\n    \"CAPACITY\": 50,\n    \"STATUS\": \"pending\",\n    \"CREATED_AT\": \"2026-12-11T00:51:43.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "organisation event reservations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/events/1/reservations",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "events",
+                "1",
+                "reservations"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "organisation event reservations",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base}}/events/1/reservations",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "events",
+                    "1",
+                    "reservations"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "78"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 00:54:40 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796950516"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "163"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"a3-Zc/v0K1h8o8TFMFqBzLQ4/I4bgY\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"results\": 1,\n  \"data\": [\n    {\n      \"STUDENT_ID\": 2,\n      \"USERNAME\": \"safatarek\",\n      \"EMAIL\": \"safa@tkh.edu.eg\",\n      \"ATTENDED\": null,\n      \"CREATED_AT\": \"2026-12-10T19:24:07.000Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "organisation mark attendance",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"studentId\": 2, \"attended\": true }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/events/1/attendance",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "events",
+                "1",
+                "attendance"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "organisation mark attendance",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"studentId\": 2, \"attended\": true }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/events/1/attendance",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "events",
+                    "1",
+                    "attendance"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "79"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 00:55:37 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796950598"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "70"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"46-2ONp6v1I0O+jS5iMLaTncD/BEN0\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"attendance can only be marked once the event has started\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "admin all events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"{{adminemail}}\",\r\n    \"password\": \"{{adminpassword}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/events/all",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "events",
+                "all"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "admin all events",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\":\"{{adminemail}}\",\r\n    \"password\": \"{{adminpassword}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/events/all",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "events",
+                    "all"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "78"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 00:56:58 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796950659"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "890"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"37a-tyBj0X7q4sNiV0bd8suXzKWFfzg\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"results\": 2,\n  \"data\": [\n    {\n      \"ID\": 2,\n      \"ORGANISATION_ID\": 3,\n      \"TITLE\": \"Events Training\",\n      \"DESCRIPTION\": \"A hands-on training session for NCIMUN event members that covers running events, scheduling, managing reservations and tracking attendance.\",\n      \"CATEGORY\": \"Workshop\",\n      \"LOCATION\": \"Auditorium\",\n      \"START_TIME\": \"2026-12-20T12:00:00.000Z\",\n      \"END_TIME\": \"2026-12-20T14:00:00.000Z\",\n      \"CAPACITY\": 50,\n      \"STATUS\": \"pending\",\n      \"CREATED_AT\": \"2026-12-11T00:51:43.000Z\",\n      \"ORGANISATION\": \"NCIMUN\",\n      \"RESERVATIONS\": 0\n    },\n    {\n      \"ID\": 1,\n      \"ORGANISATION_ID\": 3,\n      \"TITLE\": \"AC Training\",\n      \"DESCRIPTION\": \"Beginner training for any students interested in being a part of the academic team.\",\n      \"CATEGORY\": \"Academic\",\n      \"LOCATION\": \"Building B, Room 204\",\n      \"START_TIME\": \"2026-12-20T16:00:00.000Z\",\n      \"END_TIME\": \"2026-12-20T18:00:00.000Z\",\n      \"CAPACITY\": 30,\n      \"STATUS\": \"approved\",\n      \"CREATED_AT\": \"2026-12-06T17:58:30.000Z\",\n      \"ORGANISATION\": \"NCIMUN\",\n      \"RESERVATIONS\": 1\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "admin approve event",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/events/2/approve",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "events",
+                "2",
+                "approve"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "admin approve event",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{base}}/events/2/approve",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "events",
+                    "2",
+                    "approve"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "79"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 00:57:50 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796950731"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "42"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2a-HKcdvW29PLRfUXRJqoIKkpbSIbc\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"event approved successfully!\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "delete event",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/events/4",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "events",
+                "4"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "delete event",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base}}/events/4",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "events",
+                    "4"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "78"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 01:14:14 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796951692"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "40"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"28-AQdfyOrTItldvFf667IDtML/79Y\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"event deleted successfully\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "cancel event",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/events/4/cancel",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "events",
+                "4",
+                "cancel"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "cancel event",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{base}}/events/4/cancel",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "events",
+                    "4",
+                    "cancel"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "75"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 01:13:18 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796951612"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "42"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2a-CZwiiZLQ2Sx2yRTtlFkPapTTSIs\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"event cancelled successfully\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reservations",
+      "item": [
+        {
+          "name": "reserve a place",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"eventId\": 1 }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/reservations",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "reservations"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "reserve a place",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"eventId\": 1 }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/reservations",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "reservations"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "5"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "1"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 01:19:34 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796951976"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "52"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"34-UEF6kVWprUNuSm4tUJkc+NKDRkE\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"reservation confirmed!\",\n  \"placesLeft\": 29\n}"
+            }
+          ]
+        },
+        {
+          "name": "reserve twice",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"eventId\": 1 }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/reservations",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "reservations"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "reserve twice",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"eventId\": 1 }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/reservations",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "reservations"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "5"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "4"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 01:20:03 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796952064"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "59"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3b-wy2EfS7pG4LTZzMoGA/BsSg22jM\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"you already have a reservation for this event\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "my reservations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/reservations/mine",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "reservations",
+                "mine"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "my reservations",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base}}/reservations/mine",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "reservations",
+                    "mine"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "78"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 01:20:23 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796952064"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "430"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1ae-YXDXGYFwNbKyPGUQO2ZZvLoO2kw\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"results\": 1,\n  \"data\": [\n    {\n      \"EVENT_ID\": 1,\n      \"TITLE\": \"AC Training\",\n      \"DESCRIPTION\": \"Beginner training for any students interested in being a part of the academic team.\",\n      \"CATEGORY\": \"Academic\",\n      \"LOCATION\": \"Building B, Room 204\",\n      \"START_TIME\": \"2026-12-20T16:00:00.000Z\",\n      \"END_TIME\": \"2026-12-20T18:00:00.000Z\",\n      \"STATUS\": \"approved\",\n      \"ORGANISATION\": \"NCIMUN\",\n      \"ATTENDED\": null,\n      \"RESERVED_AT\": \"2026-12-11T01:19:34.000Z\",\n      \"MY_RATING\": null\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "cancel reservation",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/reservations/1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "reservations",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "cancel reservation",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base}}/reservations/1",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "reservations",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "5"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "2"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 01:19:26 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796951976"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "48"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"30-j9kcEZjKd9UpRKadQGF/guMOqTE\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"reservation cancelled successfully\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ratings",
+      "item": [
+        {
+          "name": "rate event",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"eventId\": 1, \"rating\": 4 }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/ratings",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "ratings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "invalid rating",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"eventId\": 1, \"rating\": 7 }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/ratings",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "ratings"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "invalid rating",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"eventId\": 1, \"rating\": 7 }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base}}/ratings",
+                  "host": [
+                    "{{base}}"
+                  ],
+                  "path": [
+                    "ratings"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "http://127.0.0.1:5500"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "80"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "79"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Dec 2026 01:29:07 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796952608"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "55"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"37-jAfA0xJAeg0dmvql7YJWCHj4VdI\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"rating must be a whole number from 1 to 5\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "admin and organisation view ratings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base}}/ratings/event/1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "ratings",
+                "event",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0n4h",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0jqt",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1096",
+      "secret": true
+    }
+  ]
+}

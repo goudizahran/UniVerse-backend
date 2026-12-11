@@ -1,6 +1,7 @@
 const Event = require('../models/eventModel');
 const Reservation = require('../models/reservationModel');
 const { validateRequired, checkId } = require('../utils/validators');
+const { canManageEvent } = require('../utils/permissions');
 
 const allowedCategories = ['Workshop', 'Sports', 'Social', 'Academic', 'Cultural', 'Other'];
 
@@ -309,6 +310,7 @@ const cancelEvent = async (req, res) => {
             message: "event cancelled successfully"
         });
     } catch (error) {
+        console.error('error cancelling event:', error);
         return res.status(500).json({
             message: "database error :("
         });
@@ -436,8 +438,8 @@ const getAvailableEvents = async (req, res) => {
     }
 };
 
-    // get one approved event's details
-    const getEventById = async (req, res) => {
+// get one approved event's details
+const getEventById = async (req, res) => {
     const id = Number(req.params.id);
 
     if (!checkId(id)) {
@@ -455,13 +457,13 @@ const getAvailableEvents = async (req, res) => {
             });
         }
 
-     // remember the last viewed event
-     res.cookie('lastViewedEvent', String(id), {
-         httpOnly: true,
-         secure: process.env.NODE_ENV === 'production', // true on Railway (HTTPS), false locally (HTTP)
-         sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax', // 'none' on Railway (frontend and backend are different sites), 'lax' locally
-         maxAge: 24 * 60 * 60 * 1000 // 24 hours
-     });
+        // remember the last viewed event
+        res.cookie('lastViewedEvent', String(id), {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production', // true on Railway (HTTPS), false locally (HTTP)
+            sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax', // 'none' on Railway (frontend and backend are different sites), 'lax' locally
+            maxAge: 24 * 60 * 60 * 1000 // 24 hours
+        });
 
         return res.status(200).json({
             data: event

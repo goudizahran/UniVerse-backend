@@ -29,14 +29,14 @@ const validateEmail = (email) => {
     if (!email) return 'Email is required';
     if (!isValidEmail(email)) return 'Invalid email format';
     // only university emails are allowed
-    if (!email.endsWith('@tkh.edu.eg')) return 'Email must be a university email ending in @tkh.edu.eg';
+    if (!email.endsWith('@tkh.edu.eg')) return 'email must be a university email ending in @tkh.edu.eg';
     return null;
 };
 
 const validatePassword = (password) => {
     if (!password) return 'Password is required';
     if (!isStrongPassword(password)) {
-        return 'Password must have 8+ chars, upper, lower, number, and special char';
+        return 'password must have 8+ chars, upper, lower, number, and special char';
     }
     return null;
 };
