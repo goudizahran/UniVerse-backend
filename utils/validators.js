@@ -27,14 +27,14 @@ const validateRequired = (fields, requiredKeys) => {
 
 const validateEmail = (email) => {
     if (!email) return 'Email is required';
-    if (!isValidEmail(email)) return 'Invalid email format';
+    if (!isValidEmail(email)) return 'invalid email format';
     // only university emails are allowed
     if (!email.endsWith('@tkh.edu.eg')) return 'email must be a university email ending in @tkh.edu.eg';
     return null;
 };
 
 const validatePassword = (password) => {
-    if (!password) return 'Password is required';
+    if (!password) return 'password is required';
     if (!isStrongPassword(password)) {
         return 'password must have 8+ chars, upper, lower, number, and special char';
     }

@@ -9,6 +9,7 @@ const reservationRouter = require('./routes/reservationRoutes');
 const ratingRouter = require('./routes/ratingRoutes');
 const generalLimiter = require('./middlewares/generalLimiter');
 const notFound = require('./middlewares/notFound');
+const countdownRouter = require('./routes/countdownRoutes');
 
 // create an instance of the Express application
 const app = express();
@@ -32,6 +33,7 @@ app.use('/users', userRouter);
 app.use('/events', eventRouter);
 app.use('/reservations', reservationRouter);
 app.use('/ratings', ratingRouter);
+app.use('/countdown', countdownRouter);
 // any address that didn't match a route above
 app.use(notFound);
 
